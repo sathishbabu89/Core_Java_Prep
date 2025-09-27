@@ -1,0 +1,89 @@
+
+1. **What are the differences between HashMap, ConcurrentHashMap, and Hashtable?**
+
+   * Tip: Stress on **thread-safety**, **performance**, and **fail-fast behavior**.
+
+2. **Explain the internal working of HashMap (Java 8 and above).**
+
+   * Interviewers love this → Talk about **hashing, buckets, linked lists, tree nodes (red-black trees)**.
+   * Tip: Mention **how collisions are resolved**.
+
+3. **Difference between wait(), sleep(), and join().**
+
+   * Tip: Highlight **synchronization aspect** → wait() releases lock, sleep() doesn’t.
+
+4. **How does Garbage Collection work in Java? What are different GC algorithms?**
+
+   * Tip: Don’t just say "GC cleans unused objects". Mention **Young Gen, Old Gen, G1 GC, CMS GC**.
+
+5. **What is the difference between final, finally, and finalize()?**
+
+   * Tip: Final (keyword), Finally (block), Finalize (method – rarely used, deprecated after Java 9).
+
+6. **Explain immutability of String and why is String made immutable in Java?**
+
+   * Tip: Talk about **security, class loading, caching, thread-safety**.
+
+7. **Difference between Comparable and Comparator.**
+
+   * Tip: Stress on **natural ordering vs custom ordering**.
+
+8. **Explain volatile keyword and how it differs from synchronized.**
+
+   * Tip: volatile ensures **visibility**, synchronized ensures **atomicity + visibility**.
+
+9. **Difference between Checked and Unchecked Exceptions.**
+
+   * Tip: Mention **compile-time vs runtime** exceptions and when to use custom exceptions.
+
+10. **Explain Java Memory Model (Heap vs Stack vs Metaspace).**
+
+* Tip: Interviewers expect **diagram-style explanation**.
+
+---
+
+### 🔹 **Tricky and most common Core Java Questions**
+
+1. **Can you override a static method in Java?**
+
+   * Tip: Say "No, it’s method hiding not overriding".
+
+2. **What happens if you put a key which is already present in HashMap?**
+
+   * Tip: Old value will be replaced and returned.
+
+3. **Can a HashMap have a null key and multiple null values?**
+
+   * Tip: Yes → one null key allowed, multiple null values allowed.
+
+4. **Why String is immutable but StringBuilder is not?**
+
+   * Tip: Mention **performance vs security trade-off**.
+
+5. **What will happen if you don’t override equals() and hashCode()?**
+
+   * Tip: Collections like HashMap/HashSet won’t work as expected.
+
+6. **What is the difference between == and equals()?**
+
+   * Tip: == compares references, equals() compares values.
+
+7. **What is the difference between fail-fast and fail-safe iterators?**
+
+   * Tip: Fail-fast → throws ConcurrentModificationException, Fail-safe → works on copy.
+
+8. **How does ThreadPoolExecutor work internally?**
+
+   * Tip: Show awareness of **corePoolSize, maxPoolSize, queue, rejectedExecutionHandler**.
+
+9. **Can a constructor be private? Where do we use it?**
+
+   * Tip: Yes → Singleton or Factory design patterns.
+
+10. **How do you make a class immutable?**
+
+* Tip: **Use final fields, private variables, no setters, defensive copy**.
+
+Note:  Don’t just give a one-liner. Interviewers for senior roles check your thought process.
+
+
