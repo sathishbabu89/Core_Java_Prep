@@ -1,0 +1,121 @@
+### 1. **How do you handle parallel execution in Selenium?**
+
+* Expectation: Mention **ThreadLocal with WebDriver**, TestNG/JUnit parallel execution, Grid, or Docker-Selenium.
+* Tip: For senior-level, highlight **Thread safety issues** and why `ThreadLocal<WebDriver>` is used to avoid conflicts.
+
+---
+
+### 2. **How do you design a scalable Selenium automation framework?**
+
+* Expectation: Talk about **modular framework** with **Page Object Model, Factory pattern, Singleton driver management, Logging, Reporting (Extent/Allure), Test Data handling**.
+* Tip: Always emphasize **maintainability, reusability, CI/CD integration**.
+
+---
+
+### 3. **What are the pitfalls of PageFactory in Selenium?**
+
+* Expectation: Lazy initialization is useful but can cause `StaleElementReferenceException`.
+* Tip: Say you prefer **custom wrapper methods** + **explicit waits** for real-world reliability.
+
+---
+
+### 4. **How do you handle synchronization in Selenium?**
+
+* Expectation: Mention **Explicit waits (WebDriverWait, FluentWait)**, not just implicit waits.
+* Tip: At senior level, stress on **building custom reusable wait utilities** instead of sprinkling waits everywhere.
+
+---
+
+### 5. **What is the difference between findElement() and findElements()?**
+
+* Tip: `findElement()` throws exception if not found; `findElements()` returns empty list. Good for handling dynamic pages.
+
+---
+
+### 6. **How do you handle test data management in large projects?**
+
+* Expectation: Use **property files, JSON, Excel, DB, or environment variables**.
+* Tip: Mention **test data strategy** for multiple environments (dev, UAT, prod-like).
+
+---
+
+### 7. **How do you ensure thread-safety when running tests in parallel?**
+
+* Expectation: ThreadLocal for WebDriver, avoiding static shared state.
+* Tip: If asked deeply → mention **synchronized collections, ConcurrentHashMap** when storing run-time data.
+
+---
+
+### 8. **How do you integrate Selenium with CI/CD pipelines?**
+
+* Expectation: Talk about **Maven/Gradle + Jenkins/GitLab CI + Docker/Selenium Grid + reporting dashboards**.
+* Tip: Add that **test parallelization and headless execution** saves time in CI.
+
+---
+
+### 9. **How do you handle stale element exceptions in Selenium?**
+
+* Tip: Re-locate the element after refresh/DOM change. Use **ExpectedConditions.refreshed()**.
+
+---
+
+### 10. **How do you manage large test suites execution efficiently?**
+
+* Expectation: Use **TestNG groups, tagging, filtering, prioritization, distributed execution on Grid/cloud (e.g., BrowserStack, Sauce Labs)**.
+* Tip: Mention **retry logic with IRetryAnalyzer** for flaky tests.
+
+---
+
+### 11. **How do you design a framework that supports both UI and API automation?**
+
+* Expectation: Combine **RestAssured/HTTP clients** with Selenium.
+* Tip: Interviewers love when you say "We validate APIs first before hitting UI — it makes automation faster and reduces flakiness."
+
+---
+
+### 12. **What are common memory leaks in Selenium frameworks?**
+
+* Tip: Forgetting to close WebDriver sessions, keeping large objects (screenshots, logs) in memory, static collections growing uncontrolled.
+
+---
+
+### 13. **Explain Singleton vs Factory design patterns in Selenium frameworks.**
+
+* Tip: **Singleton** → ensures one WebDriver instance per thread.
+* **Factory** → instantiates Page Objects dynamically.
+
+---
+
+### 14. **How do you handle dynamic web tables in Selenium?**
+
+* Tip: Use **XPath with indexing**, dynamic locators, iterate through `findElements()`.
+* At senior level → mention **utility methods** for reusability.
+
+---
+
+### 15. **What are some ways to speed up Selenium test execution?**
+
+* Parallel execution (TestNG Grid/Docker), headless browsers, API validations first, selective test execution.
+* Tip: Stress on **scalability and reducing feedback loop**.
+
+---
+
+## 🔹 **Tricky Scenario-Based Questions (Common at Senior Level)**
+
+1. **You see intermittent failures in automation. How will you debug and stabilize the framework?**
+
+   * Talk about **logging, screenshots, retry mechanism, monitoring build history, root-cause analysis**.
+
+2. **Your framework runs fine locally but fails in Jenkins. What could be the reasons?**
+
+   * Environment mismatch, missing drivers, headless mode issues, network delays, resource bottlenecks.
+
+3. **How do you handle multiple browser windows and tabs?**
+
+   * Use `getWindowHandles()` and iterate.
+   * At senior level: mention **abstracting this into utility methods**.
+
+4. **How do you design reporting in Selenium framework?**
+
+   * Use Extent Reports, Allure, custom HTML reports.
+   * At senior level: mention **integrating with ELK/Splunk dashboards for enterprise-level reporting**.
